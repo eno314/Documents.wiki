@@ -150,8 +150,8 @@ public class User extends BaseObservable {
 }
 ```
 
-値が変わった時に`notifyPropertyChanged`を呼ぶ必要があるので、  
-publicなメンバ変数での実装はできないっぽい？
+getter、setterを自分で作らずに済む方法も一応ある  
+参考 : [公式ドキュメント](https://developer.android.com/tools/data-binding/guide.html)のObservableFieldsの項目
 
 ## レイアウト
 データ変更用のボタンを追加しただけ
@@ -214,3 +214,99 @@ publicなメンバ変数での実装はできないっぽい？
         });
     }
 ```
+
+## レイアウトの詳細
+レイアウトだけで、簡単な処理が書ける
+
+三項演算子を使った表示切り替え等々
+
+[公式ドキュメント](https://developer.android.com/tools/data-binding/guide.html)の`Layout Details`の項目参照
+
+## リスナーのBind
+上の例で、`binding.button.setOnClickListener()`をやっていた部分もBindで書きなおすことができる
+
+### レイアウト
+```xml
+<!-- http://schemas.android.com/apk/res-auto が必要 -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="user"
+            type="jp.eno314.databindingdemo.User" />
+
+        <!-- activityで定義したメソッドを使うため追記 -->
+        <variable
+            name="activity"
+            type="jp.eno314.databindingdemo.MainActivity" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{user.firstName}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{user.lastName}" />
+
+        <!-- app:onClickListenerにView.OnClickListenerのgetterを指定する -->
+        <Button
+            android:id="@+id/button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ボタン"
+            app:onClickListener="@{activity.onClickButtonListener}" />
+
+    </LinearLayout>
+</layout>
+```
+
+### activityの実装
+```java
+
+    ...
+
+    private User mUser;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        final ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
+
+        mUser = new User("Test", "User");
+
+        binding.setUser(mUser);
+
+        // activityもセットする
+        binding.setActivity(this);
+    }
+
+    ...
+
+    // View.OnClickListenerのgetter
+    public View.OnClickListener getOnClickButtonListener() {
+        return new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mUser.setFirstName("HOGEHOGE");
+                mUser.setLastName("FUGAGUGA");
+            }
+        };
+    }
+```
+
+setOnClickListenerがsetterとして扱われて、app:onClickListener に対応した感じ？
+
+ちなみにクリックリスナーだけでなく、TextViewのsetText等のset〇〇と定義されているメソッドは同様のことができるっぽい
+
