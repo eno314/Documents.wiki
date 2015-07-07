@@ -203,7 +203,7 @@ publicなメンバ変数での実装はできないっぽい？
         final User user = new User("Test", "User");
         binding.setUser(user);
 
-        // binding.[id名] でviewを呼び出すことができる
+        // idで指定した値がBindingのメンバ変数になり、viewを呼び出すことができる
         binding.button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
