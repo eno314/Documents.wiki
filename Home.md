@@ -9,6 +9,7 @@
 * [DesignSupportLibrary](https://github.com/eno314/DesignSupportLibraryDemo/wiki)
 * [[GCM実装メモ]]
 * [[DataBinding]]
+* [[jsonschema2pojoをAndroidで使ったときのメモ]]
 
 # Node.js
 * [koa](https://github.com/eno314/koa_sample/wiki)
