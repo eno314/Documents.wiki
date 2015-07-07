@@ -14,7 +14,7 @@ AndroidStudio - 1.1.0
 
 [サンプル](https://github.com/eno314/Documents/blob/master/checkstyle_sample.xml)
 
-> **TODO**
+> **TODO**  
 > 使いながら調整する
 
 # 設定ファイルをプロジェクトで使う
