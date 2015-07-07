@@ -10,6 +10,8 @@
 * [[GCM実装メモ]]
 * [[DataBinding]]
 * [[jsonschema2pojoをAndroidで使ったときのメモ]]
+* [[Retrofitメモ]]
+* [[Picassoメモ]]
 
 # Node.js
 * [koa](https://github.com/eno314/koa_sample/wiki)
