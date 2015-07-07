@@ -28,3 +28,72 @@ DataBindを使いたいアプリケーションモジュールの`build.gradle`�
 ```gradle
 apply plugin: 'com.android.databinding'
 ```
+
+## 簡単な例
+
+### データクラス
+```java
+public class User {
+
+    public final String firstName;
+    public final String lastName;
+
+    public User(String aFirstName, String aLastName) {
+        firstName = aFirstName;
+        lastName = aLastName;
+    }
+}
+```
+
+publicなメンバ変数でなくても、getterメソッドを用意すれば問題ない
+
+### レイアウト
+```xml
+<!-- ルートはlayoutを使う -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- dataの子要素にbindしたいデータクラスを指定する -->
+    <data>
+        <!-- nameは適当な値をつけてあげる。typeにはデータクラスのパスを指定。 -->
+        <variable
+            name="user"
+            type="jp.eno314.databindingdemo.User" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- バインドさせる変数を@{}で指定 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{user.firstName}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{user.lastName}" />
+
+    </LinearLayout>
+</layout>
+```
+
+## Activityの実装
+```java
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Bindingオブジェクトの生成
+        final ActivityMainBinding binding = DataBindingUtil.setContentView(this, R.layout.activity_main);
+
+        final User user = new User("Test", "User");
+
+        // データクラスをBindingオブジェクトにセットする
+        binding.setUser(user);
+    }
+```
+
+これでTextViewに値がセットされて表示させるようになる
