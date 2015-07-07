@@ -80,7 +80,7 @@ publicなメンバ変数でなくても、getterメソッドを用意すれば�
 </layout>
 ```
 
-## Activityの実装
+### Activityの実装
 ```java
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,3 +97,10 @@ publicなメンバ変数でなくても、getterメソッドを用意すれば�
 ```
 
 これでTextViewに値がセットされて表示させるようになる
+
+**注意点**
+
+* Bindingオブジェクトの名前は、layoutのファイル名に依存している
+ * レイアウト名が`layout_sample_hogehoge`なら`LayoutSampleHogeBinding`になる
+* データクラスをセットするメソッド名は、`variable要素`の`name属性`に依存する
+ * 上の例だと、name に user を指定していたので、メソッド名は`setUser()`になっている
