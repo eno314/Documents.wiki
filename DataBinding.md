@@ -80,6 +80,19 @@ publicなメンバ変数でなくても、getterメソッドを用意すれば�
 </layout>
 ```
 
+複数のレイアウトに同じクラスをBindingさせたい場合はimportを使う必要がある
+
+```xml
+    <data>
+        <import type="jp.eno314.databindingdemo.User" />
+
+        <variable
+            name="user"
+            type="User" />
+
+    </data>
+```
+
 ### Activityの実装
 ```java
     @Override
@@ -309,4 +322,3 @@ getter、setterを自分で作らずに済む方法も一応ある
 setOnClickListenerがsetterとして扱われて、app:onClickListener に対応した感じ？
 
 ちなみにクリックリスナーだけでなく、TextViewのsetText等のset〇〇と定義されているメソッドは同様のことができるっぽい
-
