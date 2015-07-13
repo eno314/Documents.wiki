@@ -38,10 +38,10 @@ macで以前作ったのを使い回す
 
 2. sshのscp  
 > // ローカルで作業  
-> scp ~/.ssh/id_rsa.pub hogehoge@www12139ui.sakura.ne.jp:~/.ssh/authorized_keys  
+> scp ~/.ssh/id_rsa.pub hogehoge@fugafuga.sakura.ne.jp:~/.ssh/authorized_keys  
 >  
 > // 鍵で入れるか確認  
-> ssh -i ~/.ssh/id_rsa hogehoge@www12139ui.sakura.ne.jp  
+> ssh -i ~/.ssh/id_rsa hogehoge@fugafuga.sakura.ne.jp  
   
 ## sshの設定変更  
   
@@ -63,7 +63,7 @@ PermitRootLogin no
 > sudo service sshd restart  
 
 4. ログイン確認  
-> ssh -p ポート番号 -i ~/.ssh/id_rsa hogehoge@www12139ui.sakura.ne.jp  
+> ssh -p ポート番号 -i ~/.ssh/id_rsa hogehoge@fugafuga.sakura.ne.jp  
   
 ## ファイアーウォールの設定  
   
