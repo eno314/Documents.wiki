@@ -82,7 +82,7 @@ PermitRootLogin no
 -A INPUT -p tcp -m state --state NEW -j SERVICES
 -A INPUT -p udp --sport 53 -j ACCEPT
 -A INPUT -p udp --sport 123 --dport 123 -j ACCEPT
--A SERVICES -p tcp --dport 54322 -j ACCEPT
+-A SERVICES -p tcp --dport [ポート番号] -j ACCEPT
 -A SERVICES -p tcp --dport 80 -j ACCEPT
 -A SERVICES -p tcp --dport 443 -j ACCEPT
 COMMIT
