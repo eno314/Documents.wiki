@@ -69,6 +69,7 @@ PermitRootLogin no
   
 1. 設定ファイルを用意  
 > sudo vim /etc/sysconfig/iptables  
+
 ```  
 *filter
 :INPUT    DROP    [0:0]
