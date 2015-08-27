@@ -322,3 +322,6 @@ getter、setterを自分で作らずに済む方法も一応ある
 setOnClickListenerがsetterとして扱われて、app:onClickListener に対応した感じ？
 
 ちなみにクリックリスナーだけでなく、TextViewのsetText等のset〇〇と定義されているメソッドは同様のことができるっぽい
+
+
+[[メモ]]
