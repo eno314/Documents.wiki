@@ -16,6 +16,7 @@
 * [[jsonschema2pojoをAndroidで使ったときのメモ]]
 * [[Retrofitメモ]]
 * [[Picassoメモ]]
+* [[CheckStyleでチェックする項目]]
 
 # Node.js
 * [koa](https://github.com/eno314/koa_sample/wiki)
