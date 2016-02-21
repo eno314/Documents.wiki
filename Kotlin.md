@@ -13,5 +13,7 @@ AndroidStudio 2.0 Beta5
 1. `Kotlin not configured`というアラートが出るので、Configureを選択
 1. Android with Gradle → All modules containing Kotlin files
 
+## DataBinding連携
+http://qiita.com/rei-m/items/1ad5bbab92717252bbb2
 
 
