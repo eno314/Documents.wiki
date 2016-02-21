@@ -17,6 +17,7 @@
 * [[Retrofitメモ]]
 * [[Picassoメモ]]
 * [[CheckStyleでチェックする項目]]
+* [[Kotlin]]
 
 # Node.js
 * [koa](https://github.com/eno314/koa_sample/wiki)
