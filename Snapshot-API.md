@@ -15,3 +15,9 @@ Awareness APIは、パブリックAPIを持つコンテキストタイプの既�
 
 https://github.com/eno314/AwarenessDemo/commit/860902e06c0b721f4da02120518a60a5028a10b1
 
+## Get Snapshot Data
+このセクションでは、Snapshot APIを使用して、サポートされている各コンテキストタイプの現在の状態を取得する方法を示します。   
+Snapshot APIを使用する前に、アプリをGoogle PlayサービスAPIクライアントに接続する必要があります。  
+詳細については、https://developers.google.com/awareness/android-api/get-started
+
+### Get the current activity
