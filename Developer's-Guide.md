@@ -1,3 +1,5 @@
+[AwarenessAPI](https://github.com/eno314/Documents/wiki/Awareness-API)
+
 Developer's Guide のまとめ
 https://developers.google.com/awareness/overview
 
