@@ -13,5 +13,5 @@ Awareness APIは、パブリックAPIを持つコンテキストタイプの既�
 各コンテキスト信号には、対応するSnapshot APIメソッドがあります。  
 たとえば、現在検出されているアクティビティを取得するにはこんな感じで書ける
 
-https://github.com/eno314/AwarenessDemo/commit/860902e06c0b721f4da02120518a60a5028a10b1
+860902e06c0b721f4da02120518a60a5028a10b1
 
