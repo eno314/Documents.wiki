@@ -60,3 +60,22 @@ https://developers.google.com/awareness/android-api/get-a-key#get_an_api_key_fro
 #### Activate Additional APIs
 placesのAPIを使いたい場合はPlacesAPIforAndroid
 beaconsのAPIを使いたい場合はNearbyMessagesAPI を有効にする
+
+### セットアップ
+* API KEY の追加
+  * https://developers.google.com/awareness/android-api/get-started#add_your_api_key
+  * https://github.com/eno314/AwarenessDemo/commit/8023e863da0ae179ef38dcd1b526f23fb13cca0f
+* パーミッションの追加
+  * https://developers.google.com/awareness/android-api/get-started#declare_android_permissions_in_androidmanifestxml
+  * https://github.com/eno314/AwarenessDemo/commit/2e50af1a344ba197d175a58cdba92ea524846743
+* AwarenessAPIに接続する
+  * https://developers.google.com/awareness/android-api/get-started#connect_to_the_awareness_api
+  * https://github.com/eno314/AwarenessDemo/commit/083335c58117504b7b702f71c42ccbb778e9d7a3
+
+### ベストプラクティス
+* ユーザーの期待に留意する、ユーザーが期待しないことはやらない
+* ユーザーに関連する通知のみを行う
+* 過度にFenceを登録したり、過度にSnapShotリクエストをしない。バッテリー効率が悪くなる
+* データやクリーンアップ操作の同期化など、時間の影響を受けないタスクをアプリケーションで実行する必要がある場合は、JobSchedulerAPIを使用するこ
+
+
