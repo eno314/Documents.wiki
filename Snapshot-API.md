@@ -21,3 +21,21 @@ Snapshot APIを使用する前に、アプリをGoogle PlayサービスAPIクラ
 詳細については、https://developers.google.com/awareness/android-api/get-started
 
 ### Get the current activity
+getDetectedActivity（）を呼び出すことによって、ユーザーの現在のアクティビティーを取得できます。  
+このアクティビティーは、ユーザーの最新の現在のアクティビティーに関する情報を含むActivityRecognitionResultを戻します。  
+
+getDetectedActivity（）メソッドには、com.google.android.gms.permission.ACTIVITY_RECOGNITION権限が必要です。   
+AndroidManifest.xmlにこの権限を追加します。  
+
+ユーザーの現在のアクティビティを取得するには：
+
+1. SnapshotApi.getDetectedActivity（）を呼び出し、Google Playサービスクライアントのインスタンスを渡します。
+1. ResultCallbackを使用してDetectedActivityResultを取得します。
+1. getStatus（）を呼び出して、結果が有効であることを確認します。
+1. DetectedActivityResult.getActivityRecognitionResult（）を呼び出すと、ActivityRecognitionResultが返されます。これを使用して、ユーザーの現在のアクティビティのさまざまな側面を取得できます。例えば：
+  * 最も可能性の高いアクティビティーのみを取得するには、getMostProbableActivity（）を呼び出します。
+  * 確率でランク付けされた最近のアクティビティのリストを取得するには、getProbableActivities（）を呼び出します。
+  * getActivityConfidence（）を呼び出して、特定のアクティビティタイプの信頼値を返します。
+  * IntentにActivityRecognitionResultが含まれているかどうかを検出するhasResult（）を呼び出します。
+
+次のコード例は、getMostProbableActivity（）を使用して検出された最も可能性の高いアクティビティを取得し、その結果をコンソールに記録する方法を示しています。
