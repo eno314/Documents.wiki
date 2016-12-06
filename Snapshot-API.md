@@ -38,7 +38,7 @@ APIレベル18（Jelly Bean）以上のみサポート
 以前のバージョンを実行しているデバイスから呼び出した場合、getStatus（）はステータスコードAPI_NOT_AVAILABLEを返す
 
 #### 取得手順
-1.　権限が許可されているかどうかを確認（もし許可されていなかったらユーザーに許可を取る）
+1. 権限が許可されているかどうかを確認（もし許可されていなかったらユーザーに許可を取る）
 1. BeaconState.TypeFilterを定義する。namespaceとtypeを指定して、条件と一致したビーコンだけを返すようにする。
 1. SnapshotApi.getBeaconState（）を呼び出す
 1. ResultCallbackを使用してBeaconStateResultを取得する
