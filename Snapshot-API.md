@@ -46,3 +46,53 @@ APIレベル18（Jelly Bean）以上のみサポート
 1. BeaconStateResult.getBeaconState（）を呼び出して、ビーコン状態を返します
 1. BeaconState.BeaconInfoを取得するには、BeaconState.getBeaconInfo（）を呼び出す
 
+### Get headphone state
+ヘッドフォンがデバイスに接続されているかどうかを取得する
+
+#### 取得手順
+1. SnapshotApi.getHeadphoneState（）を呼び出す
+1. ResultCallbackを使用してHeadphoneStateResultを取得
+1. getStatus（）を呼び出して、結果が有効であることを確認
+1. HeadphoneStateResult.getHeadphoneState（）を呼び出して、ヘッドホンの状態を取得
+1. HeadphoneState.Stateを取得するには、HeadphoneState.getState（）を呼び出す。この値は、PLUGGED_INまたはUNPLUGGEDのいずれかになる
+
+### Get location
+SnapshotApi.getLocationSnapshot（）を呼び出すことで、ユーザーの現在地（緯度/経度）を取得できる  
+次に、getLocation（）を呼び出して、現在の位置情報を持つLocationを取得できる
+
+`android.permission.ACCESS_FINE_LOCATION`の権限が必要
+
+#### 取得手順
+1. 権限が許可されているかどうかを確認（もし許可されていなかったらユーザーに許可を取る）
+1. SnapshotApi.getLocation（）を呼び出す
+1. ResultCallbackを使用してLocationResultを取得
+1. getStatus（）を呼び出して、結果が有効であることを確認
+1. LocationResult.getLocation（）を呼び出して、現在のLocationを取得
+
+### Get nearby places
+近くの場所のリストを取得できる
+
+PlacesResult.getPlaceLikelihoods() を使うと現在地の最適な場所をランク付けしてリストにしてくれる
+
+android.permission.ACCESS_FINE_LOCATION のパーミッションが必要
+
+Google Developers ConsoleプロジェクトのGoogle Places API for Androidを有効にする必要がある
+
+#### 取得手順
+1. 権限が許可されているかどうかを確認（もし許可されていなかったらユーザーに許可を取る）
+1. SnapshotApi.getPlaces（）を呼び出す
+1. ResultCallbackを使用してPlacesResultを取得する
+1. getStatus（）を呼び出して、結果が有効であることを確認
+1. PlaceLikelihoodインスタンスのListを返すには、PlacesResult.getPlaceLikelihoods（）を呼び出す
+
+### Get weather
+現在地の気象条件を取得する
+
+android.permission.ACCESS_FINE_LOCATION のパーミッションが必要
+
+#### 取得手順
+1. 権限が許可されているかどうかを確認（もし許可されていなかったらユーザーに許可を取る）
+1. SnapshotApi.getWeather（）を呼び出す
+1. ResultCallbackを使用してWeatherResultを取得
+1. getStatus（）を呼び出して、結果が有効であることを確認
+1. WeatherResult.getWeather（）を呼び出す
