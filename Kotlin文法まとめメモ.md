@@ -32,3 +32,16 @@ fun 関数名(引数の名前: 引数の型, ...) {
 "hoge".count() // テキストの長さを返す
 10.plus(5)     // 10 + 5 をする
 ```
+
+## ローカル変数の定義
+* var で定義すると再代入が可能
+```
+var name : String = "hoge"
+name = "fuga"  // OK
+```
+
+* val で定義すると読み込み専用
+```
+val name : String = "hoge"
+name = "fuga"  // コンパイルエラー
+```
