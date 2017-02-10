@@ -1,4 +1,6 @@
-## 関数の定義
+## 言語機能
+
+### 関数の定義
 
 * 基本
 ```
@@ -33,7 +35,7 @@ fun 関数名(引数の名前: 引数の型, ...) {
 10.plus(5)     // 10 + 5 をする
 ```
 
-## ローカル変数の定義
+### ローカル変数の定義
 * var で定義すると再代入が可能
 ```
 var name : String = "hoge"
@@ -46,7 +48,7 @@ val name : String = "hoge"
 name = "fuga"  // コンパイルエラー
 ```
 
-## null許容型
+### null許容型
 * デフォルトは非null型
 ```
 var str: String = null   // コンパイルエラー
@@ -83,4 +85,43 @@ hoge = null;
 val piyo: String = hoge!!  // KotlinNullPointerException
 ```
 
+### スマートキャスト
+* コードの文脈に合わせて自動的に型をキャストしてくれる機能
+  * is演算子（Javaのinstanceofのようなもの）を使った型チェックが不要になる
+  * nullチェックの後に自動的に非null型にキャストしてくれる
+  * スマートキャストの有効範囲は同じ関数内のみ、別関数でチェックしいたらスマートキャストは動かない
+```
+fun length(text: String?): Int {
+    if (text == null) {
+        return 0
+    }
+    // スマートキャストで、自動的に非null型に変換してくれる　
+    return text.count()
+}
+```
+
+### 型推論
+* 変数の定義と同時に初期値を代入すると、右辺の値の型に自動的になる
+```
+var text = "hgoe"
+text.count()  // 自動的にStringになる
+```
+
+* 関数の本体が1行のみのケースでも、型の宣言を省略できる（ブロックがあるとできない）
+```
+fun add(a: Int, b: Int) = a + b  // OK
+
+fun add(a: Int, b: Int) {
+    return a + b  // コンパイルエラー
+}
+```
+
+### エルビス演算子
+* ?: を使うと、左辺がnullじゃなかったら左辺を返し、nullであったら右辺をかえす
+```
+fun length(text: String?): Int {
+    // textがnullじゃなかったらcountの結果を返し、nullだったら0を返す
+    return text?.count() ?: 0
+}
+```
 
