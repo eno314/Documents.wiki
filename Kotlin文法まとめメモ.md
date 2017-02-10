@@ -125,3 +125,86 @@ fun length(text: String?): Int {
 }
 ```
 
+## 制御構文
+
+### if
+* 通常
+```
+if (a == 0) {
+    // aが0 
+} else {
+    // aが0でない
+}
+```
+
+* 値を返すif
+```
+// if式を使った値の代入
+val hoge = if (a == 0) "hoge" else "hogehoge"
+
+// if式を戻り値に用いる
+fun hoge(a: Int): String {
+    return if (a == 0) {
+        println("a is 0")
+        "hgoe"  // ブロックの最後行の値が関数の戻り値になる
+    } else {
+        println("a is not 0")
+        "hogehoge"
+    }
+}
+```
+
+### for
+* ループカウンタ的な使い方はできず、for-inの形で使う
+```
+for (i in listOf(1, 2, 3, 4)) {
+    println(i)
+}
+```
+
+### when
+* 条件を列挙して条件に一致したプロックや式を実行する（switchの豪華バージョン）
+```
+fun printEvent(value: Int) {
+    when (value % 2) {
+        0 -> println("it is even $value")
+        else -> println("it is odd $value")
+    }
+}
+```
+
+* 値を返すwhen
+  * すべての条件式のブロックは同じ型を返す必要がある
+  * elseが必ず必要
+```
+fun hogehoge(value: Int): Int {
+    return when (value) {
+        1 -> 1
+        2 -> 2
+        else -> 3
+    }
+}
+```
+
+* 様々なマッチング
+```
+when (value) {
+    in 1..10 -> {
+        // 範囲内でのマッチング
+    }
+    calc(value) -> {
+        // 関数の戻り値とのマッチング
+    }
+    is Int -> {
+        // 型とのマッチング
+    }
+}
+
+
+// 引数なしも可能（条件式はBooleanを返す必要がある）
+when {
+    条件式1 -> {}
+    条件式2 -> {}
+    else -> {}
+}
+```
