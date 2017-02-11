@@ -18,5 +18,6 @@ http://qiita.com/rei-m/items/1ad5bbab92717252bbb2
 
 ## 文法まとめメモ
 * [[基本文法]]
+* [[ラムダ式と関数]]
 
 
