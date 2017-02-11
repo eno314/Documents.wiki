@@ -341,3 +341,164 @@ class User(id: Int) {
 // コンストラクタの引数にvalかvarを付与することでプロパティとして定義できる
 class User(val id: Int)
 ```
+
+### 継承とオーバーライド
+* クラスの継承
+  * クラスはデフォルトでfinal(継承不可能)
+```
+// 継承可能にする場合はopenキーワードを付与
+open class User(val id: Int)
+
+// プライマリコンストラクタで継承
+class PremiumUser(id: Int, val plan: String) : User(id) {
+}
+
+// セカンダリコンストラクタで継承
+class GuestUser : User {
+
+    constructor(id: Int) : super(id) {
+        // 処理
+    }
+}
+```
+
+* 関数のオーバーライド
+  * 関数もデフォルトはオーバーライドを禁止
+```
+open class User(val id: Int) {
+
+    // オーバーライド可能にするには、関数の先頭にopenキーワードを付与
+    open fun isValid(): Boolean {
+        // 処理
+        return false
+    }
+}
+
+class PremiumUser(id: Int, val plan: String) : User(id) {
+
+    // オーバーライドする際はoverrideキーワードを関数の先頭に付与
+    override fun isValid(): Boolean {
+        // 処理
+        return true
+    }
+}
+```
+
+### 抽象クラス
+* javaと同様
+```
+// 抽象クラス定義
+abstract class Request(val url: String) {
+
+    // 抽象関数
+    abstract fun get(): String
+
+    fun path(): String {
+        return url.substring(url.lastIndexOf('/'))
+    }
+}
+```
+
+### インタフェース
+* 抽象関数と抽象プロパティを宣言できる
+* 抽象関数のデフォルト実装も記述できる
+```
+// インタフェースの定義
+interface Request {
+
+    // 抽象プロパティ
+    val url: String
+
+    // 抽象関数
+    fun get(): String
+
+    // 抽象関数のデフォルト実装
+    fun path(): String {
+        return url.substring(url.lastIndexOf('/'))
+    }
+}
+```
+
+* 抽象プロパティの実装
+```
+class NetworkRequest() : Request {
+    // overrideキーワードを用いて抽象プロパティの実体を実装する
+    override val url = "hoge"
+}
+
+// コンストラクタで実装もできる
+class NetworkRequest(override val url: String) : Request {
+}
+```
+
+### 抽象クラスとインタフェースの違い
+* 抽象クラスは単一継承、インタフェースは多重継承が可能
+* 抽象クラスはコンストラクタとプロパティを持てる
+* インタフェースはコンストラクタを持てないが抽象プロパティは宣言できる
+
+### オブジェクト
+* kotlinのクラスには静的な関数やプロパティを定義する方法がない
+* 代わりにオブジェクトを用いて擬似的なクラスを表現する
+```
+// classキーワードの代わりにobjectキーワードを用いる
+object FileUtil {
+
+    val tag = "FileUtil"
+
+    fun read(path: String): String {
+        // 処理
+        return "";
+    }
+
+    fun write(path: String, data: String) {
+        // 処理
+    }
+}
+
+// 呼び出すときはクラス名をそのまま用いる
+FileUtil.tag
+FileUtil.read("hoge")
+```
+
+* ネストしたオブジェクト
+  * オブジェクトはクラスの中にも定義ができ、これにより静的な関数やプロパティをクラスに持たせることができる
+```
+class User(val id: Int) {
+    object Factory {
+        // これを呼び出す時は User.Factory.create(10)  という形になる
+        fun create(id: Int): User {
+            return User(id)
+        }
+    }
+}
+```
+
+### コンパニオンオブジェクト
+* クラスに静的な関数やプロパティが存在しているかのように振る舞わせるための機能
+```
+class User(val id: Int) {
+    // companionキーワードを先頭に付ける
+    companion object Factory {
+        // これを呼び出す時は User.create(10) という形になり、オブジェクトを省略できる
+        fun create(id: Int): User {
+            return User(id)
+        }
+    }
+}
+```
+
+### オブジェクト式
+* objectキーワードは無名クラスの作成にも利用できる
+```
+interface Callback {
+    fun onResponse(response: String)
+}
+
+val callback = object : Callback {
+    // 関数を実装する
+    override fun onResponse(response: String) {
+        // 処理
+    }
+}
+```
+
