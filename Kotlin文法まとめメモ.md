@@ -502,3 +502,68 @@ val callback = object : Callback {
 }
 ```
 
+### データクラス
+* クラスを単純なデータ構造として扱うときに便利なクラス
+* 保持する値の内容に基いたhashCode関数やequals関数を自動的に実現してくれる
+* classキーワードの前にdataキーワードを付与することで定義できる
+```
+// dataクラスの定義
+data class Product(val id: Int, val name: String)
+
+// この比較がtrueになる
+a == b
+
+// dataクラスを使わなかったらインスタンスの比較になるのでfalseとなる
+```
+
+* 分解宣言
+  * 複数の宣言をした変数に対して、一度に値を代入することができる
+```
+// dataクラスの定義
+data class Product(val id: Int, val name: String)
+
+// 以下のようにすることで、id = 1, name = "hoge" となる 
+val product = Product(1, "hoge")
+val (id, name) = product
+```
+
+* データクラスの注意点
+  * プライマリコンストラクタに引数を1つ以上もたせなければならない
+  * プライマリコンストラクタのすべての引数にvarかvalをつないといけない
+  * abstract, open, inner, sealed を付与できない
+  * データクラスを継承することはできない（インタフェースの実装はできる）
+
+### ジェネリクス
+* クラスの型パラメータ
+```
+// ジェネリクスを使ったクラス定義
+// <T>が型パラメータ（Tは任意の名前をつけられる）
+class Box<T>(val item: T)
+
+// 呼び出すときは型パラメータに型を指定する
+val a = Box<Int>(1)
+
+// 型パラメータは省略できる
+val b = Box("hoge")
+```
+
+* 関数の型パラメータ
+  * 型パラメータのクラスを関数の引数で受け取るときは、関数にも型パラメータを宣言することになる
+```
+class Box<T>(val item: T)
+
+// fucキーワードの後に、型パラメータを宣言する
+fun <T> shallowCopy(box: Box<T>) = Box(box.item)
+```
+
+* 上限制約の設定
+  * 型の範囲を指定したい場合に使う
+  * `class <T : View>(val view: T)` のように、型パラメータの宣言に`:`で区切った後ろに書く
+```
+class ViewWrapper<T : View>(val view: T) {
+    fun hide() {
+        // 上限設定によって、Viewクラスの関数にアクセスできる
+        view.visibility = View.GONE
+    }
+}
+```
